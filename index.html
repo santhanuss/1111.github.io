@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Personal Blog</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-secondary: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg-secondary);
+        }
+
+        /* Header & Navigation */
+        header {
+            background: var(--bg);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Blog Card */
+        .blog-card {
+            background: var(--bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+
+        .blog-category {
+            background: var(--primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .blog-card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .blog-card p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .read-more {
+            color: var(--primary);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .read-more:hover {
+            gap: 0.75rem;
+        }
+
+        /* About Section */
+        .about-section {
+            background: var(--bg);
+            border-radius: 12px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .profile-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .about-text h2 {
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: var(--bg);
+            border-radius: 12px;
+            max-width: 800px;
+            width: 100%;
+            padding: 3rem;
+            position: relative;
+            animation: slideUp 0.3s;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        .close-modal:hover {
+            color: var(--text);
+        }
+
+        .modal-content h2 {
+            margin-bottom: 1rem;
+        }
+
+        .modal-content .blog-meta {
+            margin-bottom: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .profile-image {
+                margin: 0 auto;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">MyBlog</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to My Blog</h1>
+        <p>Sharing thoughts, ideas, and stories from my journey</p>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Blog Posts -->
+        <div class="blog-grid" id="blogGrid">
+            <!-- Blog posts will be dynamically inserted here -->
+        </div>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <div class="about-content">
+                <div class="profile-image">👤</div>
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>Hi! I'm a passionate writer and creator sharing my experiences and insights on technology, life, and everything in between.</p>
+                    <p>I believe in the power of storytelling and continuous learning. Through this blog, I hope to inspire and connect with like-minded individuals.</p>
+                    <div class="social-links">
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="LinkedIn">💼</a>
+                        <a href="#" title="GitHub">💻</a>
+                        <a href="#" title="Email">✉️</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 MyBlog. All rights reserved.</p>
+    </footer>
+
+    <!-- Blog Post Modal -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalBody">
+                <!-- Content will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Blog posts data
+        const blogPosts = [
+            {
+                id: 1,
+                title: "Getting Started with Web Development",
+                excerpt: "A beginner's guide to starting your journey in web development. Learn the fundamentals and best practices.",
+                category: "Technology",
+                date: "Nov 10, 2025",
+                icon: "💻",
+                content: `
+                    <p>Web development is an exciting field that offers endless opportunities for creativity and problem-solving. Whether you're looking to build your own websites or pursue a career in tech, understanding the fundamentals is crucial.</p>
+                    
+                    <h3>Where to Start</h3>
+                    <p>Begin with HTML, CSS, and JavaScript - the three pillars of web development. HTML provides structure, CSS handles styling, and JavaScript adds interactivity.</p>
+                    
+                    <h3>Essential Tools</h3>
+                    <p>You'll need a code editor (VS Code is popular), a web browser with developer tools, and version control (Git). These tools will be your best friends throughout your journey.</p>
+                    
+                    <h3>Practice and Build</h3>
+                    <p>The best way to learn is by doing. Start with simple projects like a personal portfolio, then gradually tackle more complex applications as you grow your skills.</p>
+                `
+            },
+            {
+                id: 2,
+                title: "The Art of Minimalist Living",
+                excerpt: "Discover how simplifying your life can lead to greater happiness and fulfillment.",
+                category: "Lifestyle",
+                date: "Nov 8, 2025",
+                icon: "🏡",
+                content: `
+                    <p>Minimalism isn't about owning nothing - it's about making room for what truly matters by removing what doesn't.</p>
+                    
+                    <h3>Why Minimalism?</h3>
+                    <p>In our consumer-driven society, we often accumulate things without considering their real value. Minimalism helps us focus on experiences, relationships, and personal growth.</p>
+                    
+                    <h3>Getting Started</h3>
+                    <p>Start small. Declutter one room at a time. Ask yourself: Does this item serve a purpose or bring me joy? If not, it might be time to let it go.</p>
+                    
+                    <h3>The Benefits</h3>
+                    <p>Less stress, more freedom, improved focus, and financial savings are just a few benefits of minimalist living. It's a journey, not a destination.</p>
+                `
+            },
+            {
+                id: 3,
+                title: "Top 10 Productivity Tips for Remote Workers",
+                excerpt: "Maximize your efficiency while working from home with these proven strategies.",
+                category: "Career",
+                date: "Nov 5, 2025",
+                icon: "⚡",
+                content: `
+                    <p>Remote work offers flexibility, but it also comes with unique challenges. Here are strategies to stay productive and maintain work-life balance.</p>
+                    
+                    <h3>Create a Dedicated Workspace</h3>
+                    <p>Having a designated work area helps your brain switch into work mode and makes it easier to "leave" work at the end of the day.</p>
+                    
+                    <h3>Establish a Routine</h3>
+                    <p>Start and end your workday at consistent times. Include breaks, exercise, and time for meals. Routines create structure and improve focus.</p>
+                    
+                    <h3>Use the Right Tools</h3>
+                    <p>Invest in quality equipment and productivity tools. A good chair, reliable internet, and collaboration software make all the difference.</p>
+                    
+                    <h3>Stay Connected</h3>
+                    <p>Regular communication with colleagues prevents isolation and keeps you aligned with team goals. Schedule virtual coffee chats and team meetings.</p>
+                `
+            },
+            {
+                id: 4,
+                title: "Travel Photography: Capturing Moments",
+                excerpt: "Essential tips for taking stunning photos during your travels.",
+                category: "Photography",
+                date: "Nov 1, 2025",
+                icon: "📸",
+                content: `
+                    <p>Travel photography is about telling stories and preserving memories. Here's how to capture the essence of your adventures.</p>
+                    
+                    <h3>Golden Hour Magic</h3>
+                    <p>Shoot during the golden hours - shortly after sunrise and before sunset. The soft, warm light creates beautiful, dramatic photos.</p>
+                    
+                    <h3>Composition Matters</h3>
+                    <p>Use the rule of thirds, leading lines, and framing to create compelling compositions. Don't always center your subject.</p>
+                    
+                    <h3>Tell a Story</h3>
+                    <p>Go beyond typical tourist shots. Capture local life, details, emotions, and moments that reveal the character of a place.</p>
+                    
+                    <h3>Equipment Essentials</h3>
+                    <p>You don't need expensive gear to take great photos. Modern smartphones are capable of stunning results. Focus on improving your eye and technique.</p>
+                `
+            },
+            {
+                id: 5,
+                title: "Healthy Meal Prep for Busy Professionals",
+                excerpt: "Save time and eat better with these meal preparation strategies.",
+                category: "Health",
+                date: "Oct 28, 2025",
+                icon: "🥗",
+                content: `
+                    <p>Meal prep is the secret weapon of busy professionals who want to maintain a healthy diet without spending hours in the kitchen daily.</p>
+                    
+                    <h3>Plan Your Week</h3>
+                    <p>Dedicate a few hours on Sunday to plan and prepare meals for the week. Choose recipes that store well and can be easily reheated.</p>
+                    
+                    <h3>Batch Cooking</h3>
+                    <p>Cook proteins, grains, and vegetables in large batches. Mix and match throughout the week to keep meals interesting and avoid food boredom.</p>
+                    
+                    <h3>Storage Solutions</h3>
+                    <p>Invest in quality containers. Glass containers are great for reheating and keeping food fresh. Label everything with dates.</p>
+                    
+                    <h3>Keep It Simple</h3>
+                    <p>Start with basic recipes and gradually expand your repertoire. The goal is sustainability, not perfection.</p>
+                `
+            },
+            {
+                id: 6,
+                title: "Understanding Machine Learning Basics",
+                excerpt: "A beginner-friendly introduction to the world of machine learning and AI.",
+                category: "Technology",
+                date: "Oct 25, 2025",
+                icon: "🤖",
+                content: `
+                    <p>Machine learning is transforming industries and creating new possibilities. Here's what you need to know to get started.</p>
+                    
+                    <h3>What is Machine Learning?</h3>
+                    <p>Machine learning is a subset of AI that enables computers to learn from data without explicit programming. It's behind recommendations, voice assistants, and autonomous vehicles.</p>
+                    
+                    <h3>Types of Learning</h3>
+                    <p>There are three main types: supervised learning (learning from labeled data), unsupervised learning (finding patterns in unlabeled data), and reinforcement learning (learning through trial and error).</p>
+                    
+                    <h3>Getting Started</h3>
+                    <p>Learn Python and libraries like NumPy, Pandas, and Scikit-learn. Start with simple projects like predicting house prices or classifying images.</p>
+                    
+                    <h3>Real-World Applications</h3>
+                    <p>Machine learning powers facial recognition, spam filters, medical diagnosis, financial forecasting, and much more. The possibilities are limitless.</p>
+                `
+            }
+        ];
+
+        // Render blog posts
+        function renderBlogPosts() {
+            const blogGrid = document.getElementById('blogGrid');
+            blogGrid.innerHTML = blogPosts.map(post => `
+                <article class="blog-card" onclick="openModal(${post.id})">
+                    <div class="blog-image">${post.icon}</div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span class="blog-category">${post.category}</span>
+                            <span>${post.date}</span>
+                        </div>
+                        <h2>${post.title}</h2>
+                        <p>${post.excerpt}</p>
+                        <a href="#" class="read-more" onclick="event.preventDefault()">
+                            Read More →
+                        </a>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // Open modal with full blog post
+        function openModal(postId) {
+            const post = blogPosts.find(p => p.id === postId);
+            const modal = document.getElementById('blogModal');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalBody.innerHTML = `
+                <h2>${post.title}</h2>
+                <div class="blog-meta">
+                    <span class="blog-category">${post.category}</span>
+                    <span>${post.date}</span>
+                </div>
+                ${post.content}
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal() {
+            const modal = document.getElementById('blogModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal on outside click
+        document.getElementById('blogModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Close modal on escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Initialize blog
+        renderBlogPosts();
+    </script>
+</body>
+</html>
